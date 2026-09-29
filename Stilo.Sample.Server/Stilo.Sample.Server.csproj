@@ -13,12 +13,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Stilo.Editor" Version="1.0.1" />
-    <PackageReference Include="Stilo.Reports" Version="1.0.0" />
+    <PackageReference Include="Stilo.Editor" Version="1.2.1" />
+    <PackageReference Include="Stilo.Reports" Version="1.1.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="*.license" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
 
 </Project>

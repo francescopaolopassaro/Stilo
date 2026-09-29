@@ -8,13 +8,13 @@ This repository contains two runnable sample apps (Blazor Server / Interactive a
 
 ---
 
-## 🆓 Free license for developers
+## No license file required
 
-Every Stilo package requires a license key at runtime. **Individual developers can get a free annual license** — no cost, no credit card, renewable every year.
+Stilo no longer needs a license key or a `.license` file: install the NuGet packages and everything works right away — no registration, no key to copy around.
 
-👉 **[Get your free license at digitalsolutions.it/stilo/license](https://www.digitalsolutions.it/stilo/license)**
+> **We are actively improving the stability of the packages.** Releases are frequent and focus on reliability and bug fixes, so keep your `Stilo.*` packages up to date and please [open an issue](https://github.com/francescopaolopassaro/Stilo.Sources/issues) if you run into anything unexpected.
 
-Commercial/production use beyond the free tier requires a separate commercial license — see [Licensing](#licensing) below.
+Terms of use are described in [Licensing](#licensing) below.
 
 ---
 
@@ -379,21 +379,56 @@ Both projects reference the Stilo packages via `PackageReference` (NuGet), resol
 
 ---
 
+## Customizing the toolbar and ribbon (Stilo.Editor 1.2.0+)
+
+The whole ribbon is configurable from Razor through `EditorOptions`: tabs, groups and every single button can be shown or hidden, and you can add your own buttons.
+
+```razor
+<StiloEditor @bind-Value="html" Options="_options" />
+
+@code {
+    private string html = "";
+
+    private readonly EditorOptions _options = new()
+    {
+        Ribbon = new RibbonOptions { DefaultTab = "home" }
+            .HideTabs("markdown")              // tabs: file, home, source, markdown
+            .HideGroups("restricted", "page")  // groups: clipboard, style, font, para, insert, page, view, spell, restricted, doc, open, save
+            .Hide("barcode", "latex")          // single items: bold, undo, link, image, table, view.zoomin, spell.lang, ...
+            .Add(new RibbonCustomItem
+            {
+                Id = "my-action", Group = "insert", Title = "My action",
+                Icon = "&#xe161;", OnClick = () => Task.CompletedTask
+            })
+    };
+}
+```
+
+| Option | Effect |
+|---|---|
+| `EditorOnly = true` | Shows only the document area: no ribbon, no status bar. |
+| `Ribbon.Visible = false` | Hides only the ribbon. |
+| `Ribbon.HiddenTabs` / `VisibleTabs` | Hide tabs, or show only the listed ones. |
+| `Ribbon.HiddenGroups` / `VisibleGroups` | Hide groups, or show only the listed ones. |
+| `Ribbon.HiddenItems` / `VisibleItems` | Hide buttons/selects, or show only the listed ones. |
+| `Ribbon.DefaultTab` | Tab selected on load (`file` or `home`). |
+| `Ribbon.ShowAccessibilityButton` | Shows or hides the accessibility button in the ribbon header. |
+| `Ribbon.CustomItems` | Adds your own buttons to an existing group, or to a new group. |
+
+---
+
 ## Requirements
 
 - .NET 9.0+
 - Blazor Server (Interactive) or Blazor WebAssembly
-- A free or commercial Stilo license — see [above](#-free-license-for-developers)
+- No license key or `.license` file is needed
 
 ---
 
 ## Licensing
 
-- **Individual developers**: free annual license, renewable every year, no cost — [digitalsolutions.it/stilo/license](https://www.digitalsolutions.it/stilo/license).
+- **No license key or license file is required** to install and run the Stilo packages.
+- **Non-commercial use**: permitted under the terms of the [LICENSE](LICENSE).
 - **Commercial/production use**: requires a separate written authorization from the author.
 
 For commercial licensing inquiries: **Francesco Paolo Passaro** — [info@digitalsolutions.it](mailto:info@digitalsolutions.it)
-
-Full license terms: see [LICENSE](https://github.com/francescopaolopassaro/Stilo.Sources/blob/main/LICENSE) in the Stilo.Sources repository.
-
-> This repository does **not** include any license file — do not copy a `.license` file from another machine/project; request your own from the link above.

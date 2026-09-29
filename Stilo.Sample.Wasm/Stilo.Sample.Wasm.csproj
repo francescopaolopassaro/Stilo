@@ -18,11 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Stilo.Editor" Version="1.0.1" />
+    <PackageReference Include="Stilo.Editor" Version="1.2.1" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="*.license" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
 
 </Project>
