@@ -379,7 +379,7 @@ Both projects reference the Stilo packages via `PackageReference` (NuGet), resol
 
 ---
 
-## Customizing the toolbar and ribbon (Stilo.Editor 1.2.0+)
+## Customizing the toolbar and ribbon (Stilo.Editor 1.2.2+)
 
 The whole ribbon is configurable from Razor through `EditorOptions`: tabs, groups and every single button can be shown or hidden, and you can add your own buttons.
 
@@ -407,6 +407,10 @@ The whole ribbon is configurable from Razor through `EditorOptions`: tabs, group
 | Option | Effect |
 |---|---|
 | `EditorOnly = true` | Shows only the document area: no ribbon, no status bar. |
+| `DarkMode = true` | Starts with the dark theme (also switchable at runtime). Use the `OnDarkModeChanged` callback to react to changes. |
+| `ShowDarkModeButton = false` | Hides the dark theme toggle. |
+| `ShowPrintButton = false` | Hides the print button. |
+| `ShowLockIcons = false` | Hides the lock icon on protected document regions (protection stays active). |
 | `Ribbon.Visible = false` | Hides only the ribbon. |
 | `Ribbon.HiddenTabs` / `VisibleTabs` | Hide tabs, or show only the listed ones. |
 | `Ribbon.HiddenGroups` / `VisibleGroups` | Hide groups, or show only the listed ones. |

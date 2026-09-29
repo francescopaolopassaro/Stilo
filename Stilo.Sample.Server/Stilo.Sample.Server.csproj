@@ -13,7 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Stilo.Editor" Version="1.2.1" />
+    <PackageReference Include="Stilo.Editor" Version="1.2.3" />
     <PackageReference Include="Stilo.Reports" Version="1.1.0" />
   </ItemGroup>
 
