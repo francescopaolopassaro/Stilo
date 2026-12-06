@@ -38,7 +38,7 @@
             Flyout = ctx => @<div style="display:flex;flex-direction:column;gap:8px">
                 <b>Ask the assistant</b>
                 <textarea rows="3" style="width:100%;box-sizing:border-box" placeholder="e.g. Which month has the best margin?" @bind="_prompt" @bind:event="oninput"></textarea>
-                <button type="button" class="st-rb" style="align-self:flex-end" @onclick="() => { Show(string.IsNullOrWhiteSpace(_prompt) ? "Write a question first" : "Sent: " + _prompt); ctx.Close(); }">Send</button>
+                <button type="button" class="st-rb" style="align-self:flex-end" @onclick="() => Send(ctx)">Send</button>
             </div>,
         });
         _ribbon.Add(new StiloRibbonItem
@@ -47,6 +47,12 @@
             Icon = "sparkles", Label = "Summarize", Description = "Summarize the data in the current sheet (host button)",
             OnClick = () => Show("Summary requested"),
         });
+    }
+
+    private void Send(StiloRibbonFlyoutContext ctx)
+    {
+        Show(string.IsNullOrWhiteSpace(_prompt) ? "Write a question first" : "Sent: " + _prompt);
+        ctx.Close();
     }
 
     private Task Show(string text)
