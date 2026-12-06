@@ -8,7 +8,6 @@
     <Company>DigitalSolutions</Company>
     <Copyright>Copyright © 2026 Francesco Paolo Passaro. All rights reserved.</Copyright>
     <PackageProjectUrl>https://www.digitalsolutions.it</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/francescopaolopassaro/Stilo</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
 

@@ -4,7 +4,7 @@
 
 Live demo of the **Stilo suite**: a family of Blazor components and .NET libraries for documents, spreadsheets, presentations, PDFs and reports. Everything is managed C#, with no native binaries and no external services, and runs in Blazor Server and Blazor WebAssembly.
 
-This repository contains the runnable sample apps. They use the official **NuGet packages**, with no project references to the source code.
+This repository contains the runnable sample apps. They use the official **NuGet packages**.
 
 | Component | Package | Accent |
 |---|---|---|
@@ -246,10 +246,6 @@ Then place the components:
 ```
 
 Each package has its own README on NuGet with the full setup and parameters. Every component can be driven from the host application: `ShowThemeButton`, `ShowLanguageSelector`, `ShowAccessibilityButton`, `DarkMode` and `DarkModeChanged`.
-
-Source code and documentation: [github.com/francescopaolopassaro/Stilo](https://github.com/francescopaolopassaro/Stilo).
-
-> **Note.** The product names in this README are intentionally not hyperlinked: the package pages are not published yet, so any link would not be real. They will be linked once the packages are available on NuGet.
 
 ---
 
