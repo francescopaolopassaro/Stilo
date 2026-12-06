@@ -33,7 +33,7 @@ dotnet run
 |---|---|
 | `/` | Stilo.Editor |
 | `/presentation` | Stilo.Presentation |
-| `/calc` | Stilo.Calc |
+| `/calc` | Stilo.Calc, with a customized ribbon: a *Recent* menu in the File tab and an *AI* tab added by the host |
 | `/pdf` | Stilo.Pdf, opened on a sample form to fill and sign |
 | `/report-designer` | Stilo.Reports designer |
 | `/report-viewer` | Stilo.Reports viewer |
@@ -246,6 +246,33 @@ Then place the components:
 ```
 
 Each package has its own README on NuGet with the full setup and parameters. Every component can be driven from the host application: `ShowThemeButton`, `ShowLanguageSelector`, `ShowAccessibilityButton`, `DarkMode` and `DarkModeChanged`.
+
+### Customize the ribbon
+
+Every ribbon can be changed from code: hide tabs, groups or buttons by id, and add your own tabs and buttons with an icon, label, description, dropdown menu or flyout. Print preview and Print are always the last group of the File tab.
+
+```razor
+@using Stilo.Theme.Ribbon
+
+<StiloCalc Height="80vh" Ribbon="_ribbon" />
+
+@code {
+    private readonly StiloRibbonOptions _ribbon = new StiloRibbonOptions()
+        .AddTab(StiloRibbonOptions.TabAi, "AI")
+        .Add(new StiloRibbonItem
+        {
+            Id = "app.summary", Tab = StiloRibbonOptions.TabAi, Group = "app.ai", GroupLabel = "Assistant",
+            Icon = "sparkles", Label = "Summarize", Description = "Summarize the current sheet",
+            OnClick = () => Task.CompletedTask,
+        });
+}
+```
+
+`StiloCalc`, `StiloPdf` and `StiloPresentation` take `Ribbon`; `StiloEditor` uses `EditorOptions.Ribbon` with the same features.
+
+### Print
+
+Print preview and printing work in Blazor Server, Blazor WebAssembly and Razor pages with no setup. In a .NET MAUI Blazor Hybrid app, add `<StiloPrintHost OnPrint="..." />` (namespace `Stilo.Theme.Printing`) to the layout: the preview stays inside Stilo and the paginated document is handed to your native print dialog.
 
 ---
 

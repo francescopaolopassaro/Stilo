@@ -1,6 +1,57 @@
 @page "/calc"
 @using Stilo.Calc.Components
+@using Stilo.Theme.Ribbon
 
 <PageTitle>Stilo Calc</PageTitle>
 
-<div class="se-demo-page"><StiloCalc Height="100%" /></div>
+@* Esempio: la ribbon si personalizza da codice. L'host aggiunge un menu "Recenti" alla scheda File (prima di
+   Stampa, che resta l'ultimo gruppo) e una scheda "AI" con un flyout e un pulsante. *@
+<div class="se-demo-page" style="position:relative">
+    <StiloCalc Height="100%" Ribbon="_ribbon" />
+    @if (_toast != null)
+    {
+        <div class="se-demo-toast" role="status" @onclick="() => _toast = null">@_toast</div>
+    }
+</div>
+
+@code {
+    private readonly StiloRibbonOptions _ribbon = new();
+    private readonly List<string> _recent = ["Budget 2026.xlsx", "Sales Q3.xlsx", "Inventory.xlsx"];
+    private string _prompt = "";
+    private string? _toast;
+
+    protected override void OnInitialized()
+    {
+        _ribbon.AddTab(StiloRibbonOptions.TabAi, "AI");
+        _ribbon.Add(new StiloRibbonItem
+        {
+            Id = "demo.recent", Tab = StiloRibbonOptions.TabFile, Group = "demo.files", GroupLabel = "Recent",
+            Icon = "clock", Label = "Recent", Description = "Reopen a recently used workbook (host menu)",
+            EmptyMenuText = "No recent files",
+            MenuProvider = () => _recent.Select(f => new StiloRibbonMenuEntry { Label = f, Description = "Documents", Icon = "sheet", OnClick = () => Show("Open " + f) }).ToList(),
+        });
+        _ribbon.Add(new StiloRibbonItem
+        {
+            Id = "demo.ai.ask", Tab = StiloRibbonOptions.TabAi, Group = "demo.ai", GroupLabel = "Assistant",
+            Icon = "sparkles", Label = "Ask AI", Description = "Ask the assistant about the current sheet (host flyout)", FlyoutWidth = "320px",
+            Flyout = ctx => @<div style="display:flex;flex-direction:column;gap:8px">
+                <b>Ask the assistant</b>
+                <textarea rows="3" style="width:100%;box-sizing:border-box" placeholder="e.g. Which month has the best margin?" @bind="_prompt" @bind:event="oninput"></textarea>
+                <button type="button" class="st-rb" style="align-self:flex-end" @onclick="() => { Show(string.IsNullOrWhiteSpace(_prompt) ? "Write a question first" : "Sent: " + _prompt); ctx.Close(); }">Send</button>
+            </div>,
+        });
+        _ribbon.Add(new StiloRibbonItem
+        {
+            Id = "demo.ai.summary", Tab = StiloRibbonOptions.TabAi, Group = "demo.ai", GroupLabel = "Assistant",
+            Icon = "sparkles", Label = "Summarize", Description = "Summarize the data in the current sheet (host button)",
+            OnClick = () => Show("Summary requested"),
+        });
+    }
+
+    private Task Show(string text)
+    {
+        _toast = text;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+}

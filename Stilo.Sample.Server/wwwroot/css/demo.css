@@ -28,3 +28,7 @@ html[data-st-theme="dark"] .se-demo-link.active { color: #fff; }
     .se-demo-main { padding: 10px; }
     .se-demo-page { height: calc(100vh - 110px); }
 }
+
+/* Avviso delle azioni personalizzate della ribbon (pagina Calc) */
+.se-demo-toast { position: absolute; right: 18px; bottom: 34px; z-index: 50; padding: 10px 16px; border-radius: 6px;
+    background: #1f2328; color: #fff; font: 13px "Segoe UI", system-ui, sans-serif; box-shadow: 0 8px 24px rgba(0,0,0,.25); cursor: pointer; }
