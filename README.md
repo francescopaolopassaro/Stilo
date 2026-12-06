@@ -8,13 +8,13 @@ This repository contains the runnable sample apps. They use the official **NuGet
 
 | Component | Package | Accent |
 |---|---|---|
-| Word processor | [Stilo.Editor](https://www.nuget.org/packages/Stilo.Editor) | blue |
-| Presentations | [Stilo.Presentation](https://www.nuget.org/packages/Stilo.Presentation) | red |
-| Spreadsheets | [Stilo.Calc](https://www.nuget.org/packages/Stilo.Calc) | green |
-| PDF workbench | [Stilo.Pdf](https://www.nuget.org/packages/Stilo.Pdf) | orange |
-| Reports (designer and viewer) | [Stilo.Reports](https://www.nuget.org/packages/Stilo.Reports) | dark yellow |
+| Word processor | Stilo.Editor | blue |
+| Presentations | Stilo.Presentation | red |
+| Spreadsheets | Stilo.Calc | green |
+| PDF workbench | Stilo.Pdf | orange |
+| Reports (designer and viewer) | Stilo.Reports | dark yellow |
 
-Supporting packages: [Stilo.Documents](https://www.nuget.org/packages/Stilo.Documents) (document and PDF engine), [Stilo.Maestro](https://www.nuget.org/packages/Stilo.Maestro) (spell check), [Stilo.Calc.Engine](https://www.nuget.org/packages/Stilo.Calc.Engine), [Stilo.Presentation.Engine](https://www.nuget.org/packages/Stilo.Presentation.Engine) and [Stilo.Theme](https://www.nuget.org/packages/Stilo.Theme).
+Supporting packages: Stilo.Documents (document and PDF engine), Stilo.Maestro (spell check), Stilo.Calc.Engine, Stilo.Presentation.Engine and Stilo.Theme.
 
 ![Stilo.Pdf in the dark theme](assets/screenshots/pdf-dark.png)
 
@@ -248,6 +248,8 @@ Then place the components:
 Each package has its own README on NuGet with the full setup and parameters. Every component can be driven from the host application: `ShowThemeButton`, `ShowLanguageSelector`, `ShowAccessibilityButton`, `DarkMode` and `DarkModeChanged`.
 
 Source code and documentation: [github.com/francescopaolopassaro/Stilo](https://github.com/francescopaolopassaro/Stilo).
+
+> **Note.** The product names in this README are intentionally not hyperlinked: the package pages are not published yet, so any link would not be real. They will be linked once the packages are available on NuGet.
 
 ---
 
