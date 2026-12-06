@@ -1,5 +1,7 @@
 # Stilo Suite — Demo
 
+![Stilo Banner](/assets/StiloNero.png)
+
 Live demo of the **Stilo suite**: a family of Blazor components and .NET libraries for documents, spreadsheets, presentations, PDFs and reports. Everything is managed C#, with no native binaries and no external services, and runs in Blazor Server and Blazor WebAssembly.
 
 This repository contains the runnable sample apps. They use the official **NuGet packages**, with no project references to the source code.
