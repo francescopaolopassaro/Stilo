@@ -38,7 +38,7 @@ dotnet run
 | `/report-designer` | Stilo.Reports designer |
 | `/report-viewer` | Stilo.Reports viewer |
 
-Requirements: .NET 10 SDK. The Blazor WebAssembly sample (`Stilo.Sample.Wasm`) shows the editor and the report components in a client-side app.
+Requirements: .NET 10 SDK. The Blazor WebAssembly sample (`Stilo.Sample.Wasm`) has the same pages, running entirely in the browser.
 
 ---
 

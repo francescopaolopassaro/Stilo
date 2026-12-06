@@ -3,6 +3,7 @@ using Stilo.Maestro;
 using Stilo.Reports;
 using Stilo.Calc;
 using Stilo.Pdf;
+using Stilo.Presentation.Ui;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseStaticWebAssets();
@@ -17,6 +18,7 @@ builder.Services.AddStiloEditor();
 builder.Services.AddStiloReports();
 builder.Services.AddStiloCalc();
 builder.Services.AddStiloPdf();
+builder.Services.AddStiloPresentation();
 
 var app = builder.Build();
 

@@ -1,0 +1,175 @@
+@page "/report-designer"
+@using System.Data
+@using Stilo.Documents.Converters
+@using Stilo.Documents.HtmlRenderer.Layout
+@using Stilo.Reports.Components
+@using Stilo.Reports.Data
+@using Stilo.Reports.Models
+@using Stilo.Reports.Rdl
+
+<PageTitle>Stilo Reports — Designer</PageTitle>
+
+<div class="se-demo-page">
+    <StiloReportDesigner ReportName="InvoiceDemo" Report="_demoReport" PreviewDataSources="_previewDataSources" HtmlToPdfConverter="_pdfConverter" />
+</div>
+
+@code {
+    private readonly IHtmlToPdfConverter _pdfConverter = new HtmlToPdfConverter(PageLayout.A4Portrait(36));
+    private readonly List<ReportDataSource> _previewDataSources = new();
+    private Report _demoReport = new();
+
+    private static TablixCell TextCell(string expr, Style? style = null) => new()
+    {
+        Items = { new Textbox { Paragraphs = { new Paragraph { Runs = { new TextRun { Value = expr, Style = style ?? new Style() } } } } } }
+    };
+
+    protected override void OnInitialized()
+    {
+        var table = new DataTable();
+        table.Columns.Add("Product", typeof(string));
+        table.Columns.Add("Quantity", typeof(int));
+        table.Columns.Add("UnitPrice", typeof(decimal));
+        table.Columns.Add("Total", typeof(decimal));
+
+        void Add(string prod, int qty, decimal price)
+        {
+            table.Rows.Add(prod, qty, price, qty * price);
+        }
+        Add("Notebook Pro 15\"", 2, 1299.99m);
+        Add("Mouse Wireless", 5, 34.50m);
+        Add("Tastiera Meccanica", 3, 89.90m);
+        Add("Monitor 27\" 4K", 1, 549.00m);
+        Add("Webcam HD", 4, 79.99m);
+        Add("Hub USB-C", 3, 45.50m);
+
+        _previewDataSources.Add(ReportDataSource.FromDataTable("Invoice", table));
+
+        // Round-trip Write→Read del report: stesso caricamento di un .rdlc salvato, qui in memoria (nel browser non c'è disco).
+        _demoReport = RdlReader.Read(RdlWriter.Write(BuildDemoReport()));
+    }
+
+    private static Report BuildDemoReport()
+    {
+        var report = new Report { MarginLeft = RdlSize.FromMm(0), MarginRight = RdlSize.FromMm(0), MarginTop = RdlSize.FromMm(0), MarginBottom = RdlSize.FromMm(0), Description = "Demo invoice" };
+        report.Body.Height = RdlSize.FromMm(140);
+
+        // Origine dati e dataset registrati nel modello (visibili nel pannello Dati e persistiti nel .rdlc).
+        report.DataSources.Add(new DataSource { Name = "Invoice" });
+        var dataSet = new Stilo.Reports.Models.DataSet { Name = "Invoice", Query = new Query { DataSourceName = "Invoice" } };
+        dataSet.Fields.Add(new Field { Name = "Product", DataField = "Product" });
+        dataSet.Fields.Add(new Field { Name = "Quantity", DataField = "Quantity" });
+        dataSet.Fields.Add(new Field { Name = "UnitPrice", DataField = "UnitPrice" });
+        dataSet.Fields.Add(new Field { Name = "Total", DataField = "Total" });
+        report.DataSets.Add(dataSet);
+
+        report.PageHeader = new PageSection { Height = RdlSize.FromMm(15) };
+        report.PageHeader.Items.Add(new Textbox
+        {
+            Name = "HeaderTitle",
+            Top = RdlSize.FromMm(2),
+            Left = RdlSize.FromMm(10),
+            Width = RdlSize.FromMm(100),
+            Height = RdlSize.FromMm(10),
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Invoice no. INV-2026-001" } } } },
+        });
+
+        report.PageFooter = new PageSection { Height = RdlSize.FromMm(10) };
+        report.PageFooter.Items.Add(new Textbox
+        {
+            Name = "FooterPage",
+            Top = RdlSize.FromMm(1),
+            Left = RdlSize.FromMm(180),
+            Width = RdlSize.FromMm(20),
+            Height = RdlSize.FromMm(8),
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "=\"Pag. \" & Globals!PageNumber & \" di \" & Globals!TotalPages" } } } },
+        });
+
+        report.Body.Items.Add(new Rectangle
+        {
+            Name = "HeaderBand",
+            Top = RdlSize.FromMm(0),
+            Left = RdlSize.FromMm(10),
+            Width = RdlSize.FromMm(190),
+            Height = RdlSize.FromMm(15),
+            Style = new Style { BackgroundColor = "#555b63" },
+        });
+        report.Body.Items.Add(new Textbox
+        {
+            Name = "ClientLabel",
+            Top = RdlSize.FromMm(4),
+            Left = RdlSize.FromMm(14),
+            Width = RdlSize.FromMm(150),
+            Height = RdlSize.FromMm(8),
+            Style = new Style { Color = "white", FontWeight = "Bold", FontSize = "14pt" },
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Customer: Central Discount Store" } } } },
+        });
+
+        var tablix = new Tablix
+        {
+            Name = "InvoiceTablix",
+            DataSetName = "Invoice",
+            Top = RdlSize.FromMm(20),
+            Left = RdlSize.FromMm(10),
+            Width = RdlSize.FromMm(190),
+            Height = RdlSize.FromMm(60),
+        };
+        tablix.Body.ColumnWidths.Add(RdlSize.FromMm(80));
+        tablix.Body.ColumnWidths.Add(RdlSize.FromMm(30));
+        tablix.Body.ColumnWidths.Add(RdlSize.FromMm(40));
+        tablix.Body.ColumnWidths.Add(RdlSize.FromMm(40));
+
+        var headerStyle = new Style { Color = "white", FontWeight = "Bold", BackgroundColor = "#0787FF" };
+        tablix.Body.Rows.Add(new TablixRow
+        {
+            Height = RdlSize.FromMm(7),
+            Cells =
+            {
+                TextCell("Product", headerStyle),
+                TextCell("Quantity", headerStyle),
+                TextCell("Unit price", headerStyle),
+                TextCell("Total", headerStyle),
+            },
+        });
+        tablix.Body.Rows.Add(new TablixRow
+        {
+            Height = RdlSize.FromMm(6),
+            Cells =
+            {
+                TextCell("=Fields!Product.Value"),
+                TextCell("=Fields!Quantity.Value"),
+                TextCell("=Format(Fields!UnitPrice.Value, \"C2\")"),
+                TextCell("=Format(Fields!Total.Value, \"C2\")"),
+            },
+        });
+        var totalStyle = new Style { FontWeight = "Bold", BackgroundColor = "#f3f4f6" };
+        tablix.Body.Rows.Add(new TablixRow
+        {
+            Height = RdlSize.FromMm(6),
+            Cells =
+            {
+                TextCell("Invoice total", totalStyle),
+                TextCell("=Sum(Fields!Quantity.Value)", totalStyle),
+                TextCell("", totalStyle),
+                TextCell("=Format(Sum(Fields!Total.Value), \"C2\")", totalStyle),
+            },
+        });
+        report.Body.Items.Add(tablix);
+
+        var chart = new Chart
+        {
+            Name = "QuantityChart",
+            Top = RdlSize.FromMm(85),
+            Left = RdlSize.FromMm(10),
+            Width = RdlSize.FromMm(190),
+            Height = RdlSize.FromMm(50),
+            Type = ChartType.Column,
+            Title = "Quantity by product",
+            CategoryExpression = "=Fields!Product.Value",
+            DataSetName = "Invoice",
+        };
+        chart.Series.Add(new ChartSeries { Name = "Quantity", ValueExpression = "=Fields!Quantity.Value" });
+        report.Body.Items.Add(chart);
+
+        return report;
+    }
+}

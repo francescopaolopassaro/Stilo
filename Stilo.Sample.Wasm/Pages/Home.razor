@@ -1,87 +1,47 @@
 @page "/"
+@inject IJSRuntime JS
 
-<PageTitle>Stilo Editor — WASM Demo</PageTitle>
+<PageTitle>Stilo Editor — Demo WebAssembly</PageTitle>
 
-<div class="se-demo-hero">
-    <h1>✏ Editor WYSIWYG — WebAssembly</h1>
-    <p>Editor visuale professionale eseguito interamente nel browser con Blazor WebAssembly.</p>
-</div>
-
-<div class="se-demo-grid">
-    <div class="se-demo-col-main">
-        <div class="se-demo-editor-wrap">
-            <StiloEditor @bind-Value="_htmlContent" Options="_options" />
-        </div>
-    </div>
-
-    <div class="se-demo-col-side">
-        <div class="se-demo-stack">
-
-            <div class="se-demo-card">
-                <div class="se-demo-card-header">
-                    <h6>⚙ Opzioni Editor</h6>
-                </div>
-                <div class="se-demo-card-body">
-                    <div class="se-demo-form">
-                        <label class="se-demo-field">
-                            Altezza minima (px)
-                            <input type="number" @bind="_minHeight" min="100" max="2000" step="50" />
-                        </label>
-                        <label class="se-demo-field">
-                            Altezza massima (px)
-                            <input type="number" @bind="_maxHeight" min="200" max="2000" step="50" />
-                        </label>
-                        <label class="se-demo-switch">
-                            <input type="checkbox" @bind="_showSourceMode" />
-                            Modalità sorgente HTML
-                        </label>
-                        <label class="se-demo-switch">
-                            <input type="checkbox" @bind="_showStatusBar" />
-                            Barra di stato
-                        </label>
-                        <button class="se-demo-btn" @onclick="ApplyOptions">🔄 Aggiorna opzioni</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="se-demo-card">
-                <div class="se-demo-card-header">
-                    <h6>👁 Anteprima</h6>
-                </div>
-                <div class="se-demo-card-body">
-                    <div class="se-demo-preview">
-                        @((MarkupString)_htmlContent)
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
+<div class="se-demo-page">
+    <StiloEditor @ref="_editor"
+                 @bind-Value="_htmlContent"
+                 Options="_options"
+                 PreferredSaveFormat="SaveFormat.Html"
+                 OnSave="HandleSave"
+                 DocxConverter="_docxConverter"
+                 PdfConverter="_pdfConverter"
+                 HtmlToDocxConverter="_htmlToDocxConverter"
+                 HtmlToPdfConverter="_htmlToPdfConverter" />
 </div>
 
 @code {
-    private string _htmlContent = "<p>Benvenuto in <strong>Stilo Editor</strong> su <em>WebAssembly</em>!</p><p>Tutta la logica gira nel browser, senza round-trip al server.</p>";
-    private bool _showSourceMode = true;
-    private bool _showStatusBar = true;
-    private int _minHeight = 400;
-    private int _maxHeight = 700;
+    private StiloEditor _editor = null!;
+    private string _htmlContent = "<p>Welcome to <strong>Stilo Editor</strong> — your WYSIWYG editor for Blazor!</p><p>Try the toolbar features to format your text.</p>";
+    private string _saveStatus = "";
+
+    private readonly IDocxToHtmlConverter _docxConverter = new DocxToHtmlConverter();
+    private readonly IPdfToHtmlConverter _pdfConverter = new PdfToHtmlConverter();
+    private readonly IHtmlToDocxConverter _htmlToDocxConverter = new HtmlToDocxConverter();
+    private readonly IHtmlToPdfConverter _htmlToPdfConverter = new HtmlToPdfConverter();
 
     private EditorOptions _options = new()
     {
-        MinHeight = 400,
-        MaxHeight = 700,
+        MinHeight = 480,
+        MaxHeight = 2000,
         ShowStatusBar = true,
-        ShowSourceMode = true
+        ShowSourceMode = true,
+        ReadOnly = false
     };
 
-    private void ApplyOptions()
+    private async Task HandleSave(StiloSaveArgs args)
     {
-        _options = new EditorOptions
-        {
-            MinHeight = _minHeight,
-            MaxHeight = _maxHeight,
-            ShowStatusBar = _showStatusBar,
-            ShowSourceMode = _showSourceMode
-        };
+        var bytes = System.Text.Encoding.UTF8.GetBytes(args.HtmlContent);
+        var b64 = Convert.ToBase64String(bytes);
+        await JS.InvokeVoidAsync("eval",
+            $"var a=document.createElement('a');a.href='data:text/html;base64,{b64}';" +
+            $"a.download='documento.html';a.click();");
+        _saveStatus = $"Saved ({args.Format}) — {DateTime.Now:HH:mm:ss}";
     }
+
 }

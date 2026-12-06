@@ -3,9 +3,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stilo Editor — WASM Demo</title>
+    <title>Stilo Suite — Demo WebAssembly</title>
     <base href="/" />
     <link rel="stylesheet" href="_content/Stilo.Editor/css/stilo-editor.css" />
+    <link rel="stylesheet" href="css/demo.css" />
     <style>
         #blazor-error-ui { display: none; position: fixed; bottom: 0; left: 0; right: 0; padding: 0.6rem 1.25rem; background: #ffffe0; box-shadow: 0 -1px 2px rgba(0,0,0,.2); z-index: 1000; font-family: sans-serif; }
         #blazor-error-ui .dismiss { cursor: pointer; position: absolute; right: 0.75rem; top: 0.5rem; }
@@ -22,6 +23,7 @@
         <a href="" class="reload">Ricarica</a>
         <a class="dismiss">🗙</a>
     </div>
+    <script type="module">import('./_content/Stilo.Theme/js/stilo-theme.js').then(m => m.init());</script>
     <script src="_framework/blazor.webassembly.js"></script>
 </body>
 </html>
