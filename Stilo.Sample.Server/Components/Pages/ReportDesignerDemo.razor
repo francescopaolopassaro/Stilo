@@ -11,8 +11,8 @@
 
 <PageTitle>Stilo Reports — Designer</PageTitle>
 
-<div style="height:calc(100vh - 160px);min-height:600px">
-    <StiloReportDesigner ReportName="FatturaDemo" Report="_demoReport" PreviewDataSources="_previewDataSources" HtmlToPdfConverter="_pdfConverter" />
+<div class="se-demo-page">
+    <StiloReportDesigner ReportName="InvoiceDemo" Report="_demoReport" PreviewDataSources="_previewDataSources" HtmlToPdfConverter="_pdfConverter" />
 </div>
 
 @code {
@@ -28,10 +28,10 @@
     protected override void OnInitialized()
     {
         var table = new DataTable();
-        table.Columns.Add("Prodotto", typeof(string));
-        table.Columns.Add("Quantita", typeof(int));
-        table.Columns.Add("PrezzoUnitario", typeof(decimal));
-        table.Columns.Add("Totale", typeof(decimal));
+        table.Columns.Add("Product", typeof(string));
+        table.Columns.Add("Quantity", typeof(int));
+        table.Columns.Add("UnitPrice", typeof(decimal));
+        table.Columns.Add("Total", typeof(decimal));
 
         void Add(string prod, int qty, decimal price)
         {
@@ -44,11 +44,11 @@
         Add("Webcam HD", 4, 79.99m);
         Add("Hub USB-C", 3, 45.50m);
 
-        _previewDataSources.Add(ReportDataSource.FromDataTable("Fattura", table));
+        _previewDataSources.Add(ReportDataSource.FromDataTable("Invoice", table));
 
         // Genera un vero file .rdlc su disco (round-trip Write→Read) invece di usare
         // direttamente l'oggetto in memoria: dimostra il caricamento reale di un report salvato.
-        var rdlcPath = Path.Combine(Env.ContentRootPath, "SampleReports", "FatturaDemo.rdlc");
+        var rdlcPath = Path.Combine(Env.ContentRootPath, "SampleReports", "InvoiceDemo.rdlc");
         Directory.CreateDirectory(Path.GetDirectoryName(rdlcPath)!);
         var rdlXml = RdlWriter.Write(BuildDemoReport());
         File.WriteAllText(rdlcPath, rdlXml);
@@ -57,16 +57,16 @@
 
     private static Report BuildDemoReport()
     {
-        var report = new Report { Description = "Fattura demo" };
+        var report = new Report { MarginLeft = RdlSize.FromMm(0), MarginRight = RdlSize.FromMm(0), MarginTop = RdlSize.FromMm(0), MarginBottom = RdlSize.FromMm(0), Description = "Demo invoice" };
         report.Body.Height = RdlSize.FromMm(140);
 
         // Origine dati e dataset registrati nel modello (visibili nel pannello Dati e persistiti nel .rdlc).
-        report.DataSources.Add(new DataSource { Name = "Fattura" });
-        var dataSet = new Stilo.Reports.Models.DataSet { Name = "Fattura", Query = new Query { DataSourceName = "Fattura" } };
-        dataSet.Fields.Add(new Field { Name = "Prodotto", DataField = "Prodotto" });
-        dataSet.Fields.Add(new Field { Name = "Quantita", DataField = "Quantita" });
-        dataSet.Fields.Add(new Field { Name = "PrezzoUnitario", DataField = "PrezzoUnitario" });
-        dataSet.Fields.Add(new Field { Name = "Totale", DataField = "Totale" });
+        report.DataSources.Add(new DataSource { Name = "Invoice" });
+        var dataSet = new Stilo.Reports.Models.DataSet { Name = "Invoice", Query = new Query { DataSourceName = "Invoice" } };
+        dataSet.Fields.Add(new Field { Name = "Product", DataField = "Product" });
+        dataSet.Fields.Add(new Field { Name = "Quantity", DataField = "Quantity" });
+        dataSet.Fields.Add(new Field { Name = "UnitPrice", DataField = "UnitPrice" });
+        dataSet.Fields.Add(new Field { Name = "Total", DataField = "Total" });
         report.DataSets.Add(dataSet);
 
         report.PageHeader = new PageSection { Height = RdlSize.FromMm(15) };
@@ -77,7 +77,7 @@
             Left = RdlSize.FromMm(10),
             Width = RdlSize.FromMm(100),
             Height = RdlSize.FromMm(10),
-            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Fattura n. FT-2026-001" } } } },
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Invoice no. INV-2026-001" } } } },
         });
 
         report.PageFooter = new PageSection { Height = RdlSize.FromMm(10) };
@@ -108,13 +108,13 @@
             Width = RdlSize.FromMm(150),
             Height = RdlSize.FromMm(8),
             Style = new Style { Color = "white", FontWeight = "Bold", FontSize = "14pt" },
-            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Cliente: Central Discount Store" } } } },
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Customer: Central Discount Store" } } } },
         });
 
         var tablix = new Tablix
         {
-            Name = "FatturaTablix",
-            DataSetName = "Fattura",
+            Name = "InvoiceTablix",
+            DataSetName = "Invoice",
             Top = RdlSize.FromMm(20),
             Left = RdlSize.FromMm(10),
             Width = RdlSize.FromMm(190),
@@ -131,10 +131,10 @@
             Height = RdlSize.FromMm(7),
             Cells =
             {
-                TextCell("Prodotto", headerStyle),
-                TextCell("Quantità", headerStyle),
-                TextCell("Prezzo unitario", headerStyle),
-                TextCell("Totale", headerStyle),
+                TextCell("Product", headerStyle),
+                TextCell("Quantity", headerStyle),
+                TextCell("Unit price", headerStyle),
+                TextCell("Total", headerStyle),
             },
         });
         tablix.Body.Rows.Add(new TablixRow
@@ -142,10 +142,10 @@
             Height = RdlSize.FromMm(6),
             Cells =
             {
-                TextCell("=Fields!Prodotto.Value"),
-                TextCell("=Fields!Quantita.Value"),
-                TextCell("=Format(Fields!PrezzoUnitario.Value, \"C2\")"),
-                TextCell("=Format(Fields!Totale.Value, \"C2\")"),
+                TextCell("=Fields!Product.Value"),
+                TextCell("=Fields!Quantity.Value"),
+                TextCell("=Format(Fields!UnitPrice.Value, \"C2\")"),
+                TextCell("=Format(Fields!Total.Value, \"C2\")"),
             },
         });
         var totalStyle = new Style { FontWeight = "Bold", BackgroundColor = "#f3f4f6" };
@@ -154,27 +154,27 @@
             Height = RdlSize.FromMm(6),
             Cells =
             {
-                TextCell("Totale fattura", totalStyle),
-                TextCell("=Sum(Fields!Quantita.Value)", totalStyle),
+                TextCell("Invoice total", totalStyle),
+                TextCell("=Sum(Fields!Quantity.Value)", totalStyle),
                 TextCell("", totalStyle),
-                TextCell("=Format(Sum(Fields!Totale.Value), \"C2\")", totalStyle),
+                TextCell("=Format(Sum(Fields!Total.Value), \"C2\")", totalStyle),
             },
         });
         report.Body.Items.Add(tablix);
 
         var chart = new Chart
         {
-            Name = "QuantitaChart",
+            Name = "QuantityChart",
             Top = RdlSize.FromMm(85),
             Left = RdlSize.FromMm(10),
             Width = RdlSize.FromMm(190),
             Height = RdlSize.FromMm(50),
             Type = ChartType.Column,
-            Title = "Quantità per prodotto",
-            CategoryExpression = "=Fields!Prodotto.Value",
-            DataSetName = "Fattura",
+            Title = "Quantity by product",
+            CategoryExpression = "=Fields!Product.Value",
+            DataSetName = "Invoice",
         };
-        chart.Series.Add(new ChartSeries { Name = "Quantità", ValueExpression = "=Fields!Quantita.Value" });
+        chart.Series.Add(new ChartSeries { Name = "Quantity", ValueExpression = "=Fields!Quantity.Value" });
         report.Body.Items.Add(chart);
 
         return report;

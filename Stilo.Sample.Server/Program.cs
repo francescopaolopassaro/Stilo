@@ -1,8 +1,11 @@
 using Stilo.Editor;
 using Stilo.Maestro;
 using Stilo.Reports;
+using Stilo.Calc;
+using Stilo.Pdf;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseStaticWebAssets();
 
 builder.Services.AddSignalR(o => o.MaximumReceiveMessageSize = 50 * 1024 * 1024);
 
@@ -12,6 +15,8 @@ builder.Services.AddRazorComponents()
 builder.Services.AddStiloMaestro();
 builder.Services.AddStiloEditor();
 builder.Services.AddStiloReports();
+builder.Services.AddStiloCalc();
+builder.Services.AddStiloPdf();
 
 var app = builder.Build();
 

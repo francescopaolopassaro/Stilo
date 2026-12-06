@@ -10,8 +10,8 @@
 
 <PageTitle>Stilo Reports — Viewer</PageTitle>
 
-<div style="height:calc(100vh - 160px);min-height:600px">
-    <StiloReportViewer Title="Ordine di vendita" ReportDefinition="_report" DataSources="_dataSources" SubReports="_subReports" HtmlToPdfConverter="_pdfConverter" />
+<div class="se-demo-page">
+    <StiloReportViewer Title="Sales order" ReportDefinition="_report" DataSources="_dataSources" SubReports="_subReports" HtmlToPdfConverter="_pdfConverter" />
 </div>
 
 @code {
@@ -50,7 +50,7 @@
         // Subreport reale: dimostra la risoluzione per nome + parametro passato dal padre,
         // verificando end-to-end il collegamento StiloReportViewer -> PageLayoutEngine/HtmlPageRenderer
         // (il motore da solo, senza questo parametro, non è raggiungibile dai componenti Blazor).
-        var noteReport = new Report { Description = "Nota cliente" };
+        var noteReport = new Report { Description = "Customer note" };
         noteReport.Body.Height = RdlSize.FromMm(12);
         noteReport.Body.Items.Add(new Textbox
         {
@@ -58,14 +58,14 @@
             Width = RdlSize.FromMm(190),
             Height = RdlSize.FromMm(10),
             Style = new Style { FontStyle = "Italic", Color = "#64748b" },
-            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "=\"Nota: cliente \" & Parameters!ClienteNome.Value & \" - pagamento a 30gg\"" } } } },
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "=\"Note: customer \" & Parameters!CustomerName.Value & \" - payment within 30 days\"" } } } },
         });
         _subReports["ClientNote"] = new SubReportResolution { Report = noteReport };
     }
 
     private static Report BuildDemoReport()
     {
-        var report = new Report { Description = "Ordine di vendita demo" };
+        var report = new Report { MarginLeft = RdlSize.FromMm(0), MarginRight = RdlSize.FromMm(0), MarginTop = RdlSize.FromMm(0), MarginBottom = RdlSize.FromMm(0), Description = "Demo sales order" };
         report.Body.Height = RdlSize.FromMm(220);
 
         report.PageHeader = new PageSection { Height = RdlSize.FromMm(15) };
@@ -76,7 +76,7 @@
             Left = RdlSize.FromMm(10),
             Width = RdlSize.FromMm(100),
             Height = RdlSize.FromMm(10),
-            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Ordine di vendita #SO-2026-001" } } } },
+            Paragraphs = { new Paragraph { Runs = { new TextRun { Value = "Sales order #SO-2026-001" } } } },
         });
 
         report.PageFooter = new PageSection { Height = RdlSize.FromMm(10) };
@@ -132,16 +132,16 @@
         tablix.Body.ColumnWidths.Add(RdlSize.FromMm(50));
         tablix.Body.ColumnWidths.Add(RdlSize.FromMm(50));
 
-        var headerStyle = new Style { Color = "white", FontWeight = "Bold" };
+        var headerStyle = new Style { Color = "white", FontWeight = "Bold", BackgroundColor = "#0787FF" };
         headerStyle.Borders["Border"] = new Border { BorderStyle = "Solid", Color = "#333", Width = "0.5pt" };
         tablix.Body.Rows.Add(new TablixRow
         {
             Height = RdlSize.FromMm(7),
             Cells =
             {
-                TextCell("Prodotto", headerStyle),
-                TextCell("Quantità", headerStyle),
-                TextCell("Totale (€)", headerStyle),
+                TextCell("Product", headerStyle),
+                TextCell("Quantity", headerStyle),
+                TextCell("Total (€)", headerStyle),
             },
         });
         tablix.Body.Rows.Add(new TablixRow
@@ -160,7 +160,7 @@
             Height = RdlSize.FromMm(6),
             Cells =
             {
-                TextCell("Totale categoria", totalStyle),
+                TextCell("Category total", totalStyle),
                 TextCell("=Sum(Fields!Qty.Value)", totalStyle),
                 TextCell("=Format(Sum(Fields!Qty.Value * Fields!UnitPrice.Value), \"N2\")", totalStyle),
             },
@@ -181,11 +181,11 @@
             Width = RdlSize.FromMm(190),
             Height = RdlSize.FromMm(60),
             Type = ChartType.Column,
-            Title = "Quantità per prodotto",
+            Title = "Quantity by product",
             CategoryExpression = "=Fields!Product.Value",
             DataSetName = "Sales",
         };
-        chart.Series.Add(new ChartSeries { Name = "Quantità", ValueExpression = "=Fields!Qty.Value" });
+        chart.Series.Add(new ChartSeries { Name = "Quantity", ValueExpression = "=Fields!Qty.Value" });
         report.Body.Items.Add(chart);
 
         report.Body.Items.Add(new Textbox
@@ -207,7 +207,7 @@
             Width = RdlSize.FromMm(190),
             Height = RdlSize.FromMm(12),
         };
-        clientNote.Parameters.Add(new SubReportParameter { Name = "ClienteNome", ValueExpression = "=\"Central Discount Store\"" });
+        clientNote.Parameters.Add(new SubReportParameter { Name = "CustomerName", ValueExpression = "=\"Central Discount Store\"" });
         report.Body.Items.Add(clientNote);
 
         return report;
