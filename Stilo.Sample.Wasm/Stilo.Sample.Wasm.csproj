@@ -26,6 +26,7 @@
     <PackageReference Include="Stilo.Theme" Version="1.2.0" />
     <PackageReference Include="Stilo.Calc.Engine" Version="1.2.0" />
     <PackageReference Include="Stilo.Presentation.Engine" Version="1.1.1" />
+    <PackageReference Include="Stilo.Documents" Version="1.3.2" />
   </ItemGroup>
 
 
