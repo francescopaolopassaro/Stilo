@@ -6,6 +6,8 @@ Live demo of the **Stilo suite**: a family of Blazor components and .NET librari
 
 This repository contains the runnable sample apps. They use the official **NuGet packages**.
 
+> **Live demo:** try every component in your browser at **[stilo.digitalsolutions.it/demo](https://stilo.digitalsolutions.it/demo)**. It runs in Blazor WebAssembly, nothing to install; opening and saving files are turned off there. The site also presents the components, the AI integration with Kodinn and Stilo Office: [stilo.digitalsolutions.it](https://stilo.digitalsolutions.it).
+
 | Component | Package | Accent |
 |---|---|---|
 | Word processor | Stilo.Editor | blue |

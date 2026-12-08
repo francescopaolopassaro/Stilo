@@ -8,8 +8,8 @@
 
 
   <ItemGroup>
-    <PackageReference Include="Stilo.Editor" Version="1.4.1" />
-    <PackageReference Include="Stilo.Maestro" Version="1.0.0" />
+    <PackageReference Include="Stilo.Editor" Version="1.4.3" />
+    <PackageReference Include="Stilo.Maestro" Version="1.1.0" />
     <PackageReference Include="Stilo.Reports" Version="1.2.3" />
     <PackageReference Include="Stilo.Calc" Version="1.2.0" />
     <PackageReference Include="Stilo.Presentation" Version="1.2.0" />
