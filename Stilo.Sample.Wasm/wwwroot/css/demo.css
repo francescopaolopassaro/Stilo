@@ -1,4 +1,4 @@
-.se-demo-links { display: flex; align-items: center; gap: 2px; margin-left: 18px; overflow-x: auto; scrollbar-width: none; }
+﻿.se-demo-links { display: flex; align-items: center; gap: 2px; margin-left: 18px; overflow-x: auto; scrollbar-width: none; }
 .se-demo-links::-webkit-scrollbar { display: none; }
 .se-demo-link {
     --p: #4f6ef7;
@@ -10,6 +10,8 @@
 .se-demo-link[data-p="calc"] { --p: #1e7e45; }
 .se-demo-link[data-p="presentation"] { --p: #c43e1c; }
 .se-demo-link[data-p="pdf"] { --p: #d9480f; }
+.se-demo-link[data-p="diagrams"] { --p: #7c3aed; }
+.se-demo-link[data-p="diagrams"] { --p: #7c3aed; }
 .se-demo-link[data-p="reports"] { --p: #6f42c1; }
 .se-demo-link:hover { color: var(--p); background: rgba(0,0,0,.03); }
 .se-demo-link.active { color: var(--p); font-weight: 600; }

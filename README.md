@@ -14,6 +14,7 @@ This repository contains the runnable sample apps. They use the official **NuGet
 | Presentations | Stilo.Presentation | red |
 | Spreadsheets | Stilo.Calc | green |
 | PDF workbench | Stilo.Pdf | orange |
+| Diagrams (Visio and Mermaid) | Stilo.Diagrams | violet |
 | Reports (designer and viewer) | Stilo.Reports | dark yellow |
 
 Supporting packages: Stilo.Documents (document and PDF engine), Stilo.Maestro (spell check), Stilo.Calc.Engine, Stilo.Presentation.Engine and Stilo.Theme.
@@ -37,6 +38,7 @@ dotnet run
 | `/presentation` | Stilo.Presentation |
 | `/calc` | Stilo.Calc, with a customized ribbon: a *Recent* menu in the File tab and an *AI* tab added by the host |
 | `/pdf` | Stilo.Pdf, opened on a sample form to fill and sign |
+| `/diagrams` | Stilo.Diagrams: shapes, connectors, Visio import/export and a live Mermaid script panel |
 | `/report-designer` | Stilo.Reports designer |
 | `/report-viewer` | Stilo.Reports viewer |
 
@@ -144,6 +146,15 @@ A spreadsheet in the browser, with the ribbon tabs File, Home, Insert, Formulas,
 - XLSX import and export, with undo and redo and find and replace.
 
 ---
+
+## Stilo.Diagrams
+
+A diagram editor in the browser, with the ribbon tabs File, Home, Insert, Design, Data, Shape, View and Help.
+
+- Shape docks by category (basic shapes, flowchart, arrows, UML and more) plus thousands of icons loaded on demand: Azure, Microsoft 365, Office symbols and IT stencils. Drag a shape onto the page and connect it with routed, rounded connectors.
+- Opens and saves Visio files: VSDX, VDX and binary VSD (Visio 2003 and later), plus stencils (VSSX, VSS).
+- Mermaid script panel with live rendering: flowchart, sequence, state, class, ER, pie, mindmap, gantt, timeline, journey, quadrant, XY chart and git graph.
+- Export to VSDX, Mermaid, SVG and PNG; print preview and printing like the other components.
 
 ## Stilo.Pdf
 

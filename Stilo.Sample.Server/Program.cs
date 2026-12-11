@@ -1,7 +1,8 @@
-using Stilo.Editor;
+﻿using Stilo.Editor;
 using Stilo.Maestro;
 using Stilo.Reports;
 using Stilo.Calc;
+using Stilo.Diagrams;
 using Stilo.Pdf;
 using Stilo.Presentation.Ui;
 
@@ -18,6 +19,7 @@ builder.Services.AddStiloEditor();
 builder.Services.AddStiloReports();
 builder.Services.AddStiloCalc();
 builder.Services.AddStiloPdf();
+builder.Services.AddStiloDiagrams();
 builder.Services.AddStiloPresentation();
 
 var app = builder.Build();
